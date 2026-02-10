@@ -1,0 +1,230 @@
+.todoItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  margin-bottom: 0.5rem;
+  transition: box-shadow var(--transition), opacity var(--transition);
+  animation: slideIn 0.2s ease;
+}
+
+.todoItem:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.completed .text {
+  text-decoration: line-through;
+  opacity: 0.5;
+  color: var(--color-text-secondary);
+}
+
+/* Drag handle */
+.dragHandle {
+  cursor: grab;
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+  padding: 0.25rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  touch-action: none;
+  flex-shrink: 0;
+  border-radius: 4px;
+  transition: background var(--transition), color var(--transition);
+}
+
+.dragHandle:hover {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+/* Custom checkbox */
+.checkboxLabel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkmark {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.checkmark::after {
+  content: '✓';
+  font-size: 0.7rem;
+  color: #fff;
+  opacity: 0;
+  transform: scale(0);
+  transition: all var(--transition);
+}
+
+.checkbox:checked + .checkmark {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.checkbox:checked + .checkmark::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkbox:focus-visible + .checkmark {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* Content area */
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.text {
+  display: block;
+  font-size: 0.95rem;
+  word-break: break-word;
+  cursor: default;
+  transition: opacity var(--transition), color var(--transition);
+}
+
+.editInput {
+  width: 100%;
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.95rem;
+  background: var(--color-bg);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* Priority badge */
+.priorityBadge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+  letter-spacing: 0.05em;
+}
+
+.high {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.medium {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.low {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+[data-theme="dark"] .high {
+  background: #451a1a;
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .medium {
+  background: #451a03;
+  color: #fcd34d;
+}
+
+[data-theme="dark"] .low {
+  background: #052e16;
+  color: #86efac;
+}
+
+/* Due date */
+.dueDate {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.overdue {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+/* Action buttons */
+.actions {
+  display: flex;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  transition: background var(--transition);
+}
+
+.actionBtn:hover {
+  background: var(--color-border);
+}
+
+.deleteBtn:hover {
+  background: #fef2f2;
+}
+
+[data-theme="dark"] .deleteBtn:hover {
+  background: #451a1a;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .todoItem {
+    padding: 0.6rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .meta {
+    flex-wrap: wrap;
+  }
+}
